@@ -8,6 +8,10 @@ const swaggerSpec = {
   },
   servers: [
     {
+      url: '/',
+      description: 'Current Server',
+    },
+    {
       url: 'http://localhost:5000',
       description: 'Local Development Server',
     },

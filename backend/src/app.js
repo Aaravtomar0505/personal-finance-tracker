@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -56,7 +58,19 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/users', userRoutes);
 
-// Error Handling
+// 404 handler for unknown API routes
+app.use('/api', notFoundHandler);
+
+// Serve built React frontend in single-origin mode (e.g. demo / tunnel / VPS)
+const frontendDist = path.join(__dirname, '..', '..', '..', 'frontend', 'dist');
+if (process.env.SERVE_STATIC !== 'false' && fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
+
+// Fallback Error Handling
 app.use(notFoundHandler);
 app.use(errorHandler);
 

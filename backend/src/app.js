@@ -62,7 +62,7 @@ app.use('/api/users', userRoutes);
 app.use('/api', notFoundHandler);
 
 // Serve built React frontend in single-origin mode (e.g. demo / tunnel / VPS)
-const frontendDist = path.join(__dirname, '..', '..', '..', 'frontend', 'dist');
+const frontendDist = path.join(__dirname, '..', '..', 'frontend', 'dist');
 if (process.env.SERVE_STATIC !== 'false' && fs.existsSync(frontendDist)) {
   app.use(express.static(frontendDist));
   app.get('*', (req, res) => {

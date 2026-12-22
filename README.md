@@ -4,6 +4,17 @@ A clean, beginner-friendly **Full Stack Personal Finance Tracker** built with **
 
 ---
 
+## Live Demo
+
+- **Web App**: https://sensors-paperbacks-mono-killing.trycloudflare.com
+- **Swagger / OpenAPI Docs**: https://sensors-paperbacks-mono-killing.trycloudflare.com/api-docs
+- **Health Check**: https://sensors-paperbacks-mono-killing.trycloudflare.com/api/health
+
+> **Demo credentials (Password: `Password@123`)**: `admin@finance.com` (admin) · `user@finance.com` (user) · `viewer@finance.com` (read-only)  
+> *Note: Currently exposed via a temporary Cloudflare Quick Tunnel for live review; permanent deployment configs for Render + Vercel are included (`render.yaml`, `frontend/vercel.json`).*
+
+---
+
 ## Features Implemented
 
 ### 1. Authentication & Role-Based Access Control (RBAC)

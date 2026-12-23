@@ -11,7 +11,7 @@ A clean, beginner-friendly **Full Stack Personal Finance Tracker** built with **
 - **Health Check**: https://publications-solely-ser-farming.trycloudflare.com/api/health
 
 > **Demo credentials (Password: `Password@123`)**: `admin@finance.com` (admin) · `user@finance.com` (user) · `viewer@finance.com` (read-only)  
-> *Note: Currently exposed via a temporary Cloudflare Quick Tunnel for live review; permanent deployment configs for Render + Vercel are included (`render.yaml`, `frontend/vercel.json`).*
+> **1-Click Permanent Hosting:** Import this repo via **[Render Blueprint](https://dashboard.render.com/blueprints)** using the included [render.yaml](render.yaml) (deploys both the React frontend and Express API + Swagger `/api-docs` on a single permanent HTTPS URL). Optionally add `DATABASE_URL` (PostgreSQL) and `REDIS_URL` (Redis) in Render's Environment tab and set `ALLOW_IN_MEMORY_FALLBACK=false` for persistent production storage.
 
 ---
 

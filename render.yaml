@@ -1,24 +1,23 @@
 services:
   - type: web
-    name: personal-finance-tracker-api
+    name: personal-finance-tracker
     runtime: node
-    rootDir: backend
     plan: free
-    buildCommand: npm install
-    startCommand: npm start
+    # Installs backend + frontend (including Vite devDeps) and builds frontend/dist
+    buildCommand: cd backend && npm install && cd ../frontend && npm install --include=dev && npm run build
+    startCommand: cd backend && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: SERVE_STATIC
+        value: "true"
+      # Set to "false" once you attach a real PostgreSQL DATABASE_URL in Render Dashboard
       - key: ALLOW_IN_MEMORY_FALLBACK
-        value: "false"
+        value: "true"
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: JWT_SECRET
         generateValue: true
-      - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
-        sync: false
-      - key: CLIENT_URL
-        sync: false
+      # Optional: add DATABASE_URL (PostgreSQL) and REDIS_URL (Redis) in Render Environment tab
+      # to switch from in-memory fallback to persistent storage.

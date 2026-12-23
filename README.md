@@ -6,9 +6,7 @@ A clean, beginner-friendly **Full Stack Personal Finance Tracker** built with **
 
 ## Live Demo
 
-- **Web App**: https://publications-solely-ser-farming.trycloudflare.com
-- **Swagger / OpenAPI Docs**: https://publications-solely-ser-farming.trycloudflare.com/api-docs
-- **Health Check**: https://publications-solely-ser-farming.trycloudflare.com/api/health
+- **Web App**: https://render.com/deploy?repo=https://github.com/Aaravtomar0505/personal-finance-tracker
 
 > **Demo credentials (Password: `Password@123`)**: `admin@finance.com` (admin) · `user@finance.com` (user) · `viewer@finance.com` (read-only)  
 > **1-Click Permanent Hosting:** Import this repo via **[Render Blueprint](https://dashboard.render.com/blueprints)** using the included [render.yaml](render.yaml) (deploys both the React frontend and Express API + Swagger `/api-docs` on a single permanent HTTPS URL). Optionally add `DATABASE_URL` (PostgreSQL) and `REDIS_URL` (Redis) in Render's Environment tab and set `ALLOW_IN_MEMORY_FALLBACK=false` for persistent production storage.
